@@ -1,0 +1,153 @@
+@layer components {
+	.site-header {
+		@apply sticky top-0 z-100 px-3 pt-3.5 transition-transform duration-300;
+		pointer-events: none;
+		transition-timing-function: var(--ease-brand);
+	}
+
+	.site-header.scrolled {
+		@apply pt-2;
+	}
+
+	.site-header.hidden {
+		transform: translateY(-130%);
+	}
+
+	.dock {
+		@apply relative mx-auto grid w-full max-w-7xl grid-cols-[auto_1fr] items-center rounded-full border border-brand-navy/10 bg-white/80 py-2 pl-5 pr-2 shadow-dock backdrop-blur-xl;
+		pointer-events: auto;
+		transition:
+			box-shadow 300ms ease,
+			border-radius 400ms var(--ease-brand),
+			padding 300ms var(--ease-brand);
+	}
+
+	.scrolled .dock {
+		@apply py-1.5 shadow-dock-raised;
+	}
+
+	.progress {
+		@apply pointer-events-none absolute bottom-0.5 left-6 right-6 h-0.5 origin-left rounded-sm bg-brand-orange opacity-90;
+		transform: scaleX(var(--progress, 0));
+	}
+
+	.dock > .brand {
+		@apply block w-[clamp(140px,16vw,170px)] overflow-hidden rounded-md;
+		aspect-ratio: 5 / 1;
+	}
+
+	.dock > .brand img {
+		@apply block size-full object-cover;
+		object-position: 50% 50.7%;
+	}
+
+	.menu-button {
+		@apply hidden;
+	}
+
+	.panel {
+		@apply flex justify-end;
+	}
+
+	.panel-inner {
+		@apply flex items-center gap-2;
+	}
+
+	.links {
+		@apply relative m-0 flex list-none items-center p-0;
+	}
+
+	.links li:not(.indicator) {
+		@apply relative z-10;
+	}
+
+	.links a {
+		@apply block rounded-full px-4 py-2.5 text-[0.95rem] font-semibold text-brand-ink no-underline transition-colors duration-200;
+	}
+
+	.links a[aria-current='page'] {
+		@apply font-bold text-brand-navy;
+	}
+
+	.links a:focus-visible,
+	.cta:focus-visible,
+	.whatsapp:focus-visible,
+	.menu-button:focus-visible,
+	.dock > .brand:focus-visible {
+		@apply outline-2 outline-offset-2 outline-brand-orange;
+	}
+
+	.indicator {
+		@apply pointer-events-none absolute bottom-0 left-0 top-0 rounded-full bg-brand-tint opacity-0;
+		width: var(--w, 0);
+		transform: translateX(var(--x, 0));
+		transition:
+			transform 450ms var(--ease-brand),
+			width 450ms var(--ease-brand),
+			opacity 200ms ease;
+	}
+
+	.indicator::after {
+		@apply absolute bottom-1 left-1/2 size-1 -translate-x-1/2 rounded-full bg-brand-orange;
+		content: '';
+	}
+
+	.actions {
+		@apply ml-1 flex items-center gap-2;
+	}
+
+	.cta {
+		@apply inline-flex items-center gap-2.5 rounded-full bg-brand-navy py-1.5 pl-4 pr-1.5 text-sm font-bold text-white no-underline transition-colors duration-200;
+	}
+
+	.cta i {
+		@apply grid size-8 place-items-center rounded-full bg-brand-orange transition-transform duration-300;
+	}
+
+	.cta svg {
+		@apply size-4 fill-none stroke-white;
+		stroke-width: 2.2;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+
+	.cta:hover {
+		@apply bg-[#0e1b2e];
+	}
+
+	.cta:hover i {
+		transform: translateX(2px) rotate(-45deg);
+	}
+
+	.whatsapp {
+		@apply inline-flex size-[42px] items-center justify-center rounded-full border border-slate-200 text-brand-navy no-underline transition-colors duration-200;
+	}
+
+	.whatsapp:hover {
+		@apply border-slate-300 bg-brand-tint;
+	}
+
+	.whatsapp svg {
+		@apply size-[21px] fill-none stroke-current;
+		stroke-width: 1.5;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+
+	.wa-label {
+		@apply hidden;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.site-header,
+	.dock,
+	.indicator,
+	.panel,
+	.menu-button span,
+	.links li,
+	.actions,
+	.cta i {
+		transition: none !important;
+	}
+}

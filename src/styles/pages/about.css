@@ -1,0 +1,81 @@
+@layer components {
+	.about-hero {
+		@apply grid min-h-[540px] grid-cols-[45%_55%] items-center bg-brand-navy;
+	}
+
+	.about-hero > div {
+		@apply w-[min(500px,calc(100%_-_3rem))] justify-self-end pr-12;
+	}
+
+	.about-hero h1 {
+		@apply text-[clamp(3rem,5.5vw,5rem)] leading-[1.02] text-white;
+	}
+
+	.about-hero .eyebrow,
+	.closing .eyebrow { @apply text-orange-200; }
+
+	.about-hero img { @apply h-[540px] w-full object-cover; }
+
+	.content-section {
+		@apply mx-auto grid w-[min(1120px,calc(100%_-_2rem))] grid-cols-2 gap-20 py-22;
+	}
+
+	.content-section h2,
+	.approach h2,
+	.belief h2 { @apply text-5xl; }
+
+	.content-section p:not(.eyebrow),
+	.belief p:not(.eyebrow) { @apply text-[1.05rem] leading-relaxed; }
+
+	.approach {
+		@apply bg-brand-offwhite py-22;
+		padding-inline: max(1rem, calc((100% - 1120px) / 2));
+	}
+
+	.approach h2 { @apply max-w-[720px]; }
+
+	.principles { @apply mt-8 grid grid-cols-3 gap-5; }
+
+	.principles p { @apply min-h-[150px] border-t-[3px] border-brand-amber bg-white p-5; }
+
+	.principles strong,
+	.principles span { @apply block; }
+
+	.principles strong { @apply mb-3 text-xl text-[#c77a1c]; }
+
+	.principles span { @apply leading-relaxed; }
+
+	.belief {
+		@apply mx-auto grid w-[min(1120px,calc(100%_-_2rem))] grid-cols-2 items-center gap-16 py-22;
+	}
+
+	.belief img { @apply h-[470px] w-full object-cover; }
+
+	.closing { @apply bg-brand-navy px-4 py-20 text-center text-white; }
+
+	.closing h2 { @apply text-[3.2rem] text-white; }
+
+	.closing .button { @apply inline-flex min-h-12 items-center rounded bg-brand-amber px-5 py-3 font-extrabold text-brand-navy no-underline; }
+}
+
+@media (max-width: 800px) {
+	.about-hero { @apply grid-cols-1; }
+	.about-hero > div { @apply mx-auto w-[calc(100%_-_2rem)] justify-self-center py-16 pr-0; }
+	.about-hero img { @apply h-[360px]; }
+	.content-section,
+	.belief { @apply grid-cols-1 gap-8; }
+	.principles { @apply grid-cols-2; }
+}
+
+@media (max-width: 620px) {
+	.about-hero h1 { @apply text-5xl; }
+	.content-section h2,
+	.approach h2,
+	.belief h2 { @apply text-[clamp(1.9rem,8vw,2.35rem)]; }
+	.content-section,
+	.belief { @apply py-15; }
+	.approach { @apply py-15 px-4; }
+	.principles { @apply grid-cols-1; }
+	.belief img { @apply h-[330px]; }
+	.closing h2 { @apply text-[2.35rem]; }
+}

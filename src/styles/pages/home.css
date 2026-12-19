@@ -1,0 +1,443 @@
+/* Header height, used to tuck the hero under the floating dock */
+:root { --header-h: 5rem; }
+
+html { scroll-padding-top: calc(var(--header-h) + 1rem); }
+
+@media (max-width: 720px) {
+	:root { --header-h: 4.5rem; }
+}
+
+@layer components {
+	/* Home page only: the floating header takes no space, so the hero runs underneath it */
+	.site-header:has(~ main .hero) {
+		margin-bottom: calc(var(--header-h) * -1);
+	}
+
+	.section {
+		@apply mx-auto w-[min(1120px,calc(100%_-_2rem))] py-22;
+	}
+
+	.section h2 {
+		@apply mb-5 text-[clamp(2.1rem,4vw,3.25rem)];
+	}
+
+	.section h3 {
+		@apply leading-tight;
+	}
+
+	/* ---------- Hero ---------- */
+	.hero {
+		@apply relative isolate grid items-stretch overflow-hidden bg-brand-navy text-white;
+		grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr);
+		min-height: clamp(660px, 90svh, 800px);
+		padding-top: var(--header-h);
+	}
+
+	/* Blueprint grid, fading out toward the image */
+	.hero::before {
+		content: "";
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		background-image:
+			linear-gradient(to right, rgb(255 255 255 / 0.05) 1px, transparent 1px),
+			linear-gradient(to bottom, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+		background-size: 64px 64px;
+		-webkit-mask-image: linear-gradient(to right, #000, transparent 70%);
+		mask-image: linear-gradient(to right, #000, transparent 70%);
+	}
+
+	/* Warm glow behind the image */
+	.hero::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		background: radial-gradient(700px circle at 72% 62%, rgb(249 115 22 / 0.16), transparent 70%);
+		pointer-events: none;
+	}
+
+	.hero-copy {
+		@apply relative z-10 w-[min(560px,calc(100%_-_3rem))] justify-self-end self-center py-[4.5rem] pr-12;
+	}
+
+	.hero-copy > * {
+		animation: hero-text-in 650ms ease-out both;
+	}
+
+	.hero-copy > :nth-child(1) { animation-delay: 80ms; }
+	.hero-copy > :nth-child(2) { animation-delay: 180ms; }
+	.hero-copy > :nth-child(3) { animation-delay: 280ms; }
+	.hero-copy > :nth-child(4) { animation-delay: 380ms; }
+
+	.hero-copy h1 {
+		@apply mb-5 max-w-[650px] text-[clamp(3.2rem,6vw,5.7rem)] leading-[0.98] text-white;
+	}
+
+	.hero-copy h1 em {
+		@apply relative inline-block not-italic text-brand-amber;
+	}
+
+	/* Underline that draws itself under "Remember?" */
+	.hero-copy h1 em::after {
+		content: "";
+		@apply absolute inset-x-0 -bottom-1 h-[3px] origin-left bg-brand-amber/40;
+		animation: underline-sweep 700ms ease-out 900ms both;
+	}
+
+	.hero-copy .eyebrow {
+		@apply flex items-center gap-3 text-orange-200;
+	}
+
+	.hero-copy .eyebrow::before {
+		content: "";
+		@apply h-0.5 w-7 shrink-0 bg-brand-amber;
+	}
+
+	.hero-lead {
+		@apply max-w-[560px] text-[1.2rem] leading-relaxed text-slate-200;
+	}
+
+	.hero-actions { @apply mt-8 flex gap-3; }
+
+	.button {
+		@apply inline-flex min-h-12 cursor-pointer items-center justify-center rounded px-5 py-3 font-extrabold no-underline transition-colors duration-200;
+	}
+
+	.button:focus-visible {
+		@apply outline-2 outline-offset-2 outline-white;
+	}
+
+	.primary { @apply border-0 bg-brand-amber text-brand-navy; }
+
+	.primary::after {
+		content: "\2192";
+		@apply ml-2 inline-block transition-transform duration-200;
+	}
+
+	.primary:hover::after { @apply translate-x-1; }
+
+	.secondary { @apply border border-white/50 bg-transparent text-white; }
+
+	.secondary:hover { @apply bg-white/10; }
+
+	/* Image stage: chevron notch from the logo's X, with an offset amber edge behind it */
+	.hero-stage {
+		--notch: polygon(0 0, 100% 0, 100% 100%, 0 100%, 14% 50%);
+		@apply relative min-w-0;
+	}
+
+	.hero-stage::before {
+		content: "";
+		@apply absolute inset-0 bg-brand-amber;
+		clip-path: var(--notch);
+		transform: translateX(-14px);
+	}
+
+	.hero-image {
+		@apply absolute inset-0 min-w-0;
+		clip-path: var(--notch);
+	}
+
+	.hero-image img { @apply size-full object-cover; }
+
+	.hero-image::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+		background:
+			linear-gradient(90deg, rgb(20 38 63 / 0.55), transparent 45%),
+			linear-gradient(0deg, rgb(20 38 63 / 0.45), transparent 40%);
+	}
+
+	/* "Off your desk" card: tasks get crossed off one by one */
+	.handoff {
+		@apply absolute z-10 w-[min(350px,80%)] rounded-md bg-white/95 p-5 text-brand-navy shadow-2xl backdrop-blur;
+		left: 18%;
+		bottom: 2.75rem;
+		animation: card-in 700ms cubic-bezier(0.22, 1, 0.36, 1) 700ms both;
+	}
+
+	.handoff-title {
+		@apply mb-3 flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-brand-muted;
+	}
+
+	.handoff-title::before {
+		content: "";
+		@apply size-2 rounded-full bg-brand-amber;
+		animation: pulse-dot 1.8s ease-out infinite;
+	}
+
+	.handoff ul { @apply m-0 grid list-none gap-2.5 p-0; }
+
+	/* Top-align so ticks stay with the first line when a label wraps */
+	.handoff li {
+		@apply flex items-start gap-3 text-[0.95rem] font-bold leading-snug;
+	}
+
+	.handoff li:nth-child(1) { --d: 1100ms; }
+	.handoff li:nth-child(2) { --d: 1550ms; }
+	.handoff li:nth-child(3) { --d: 2000ms; }
+	.handoff li:nth-child(4) { --d: 2450ms; }
+
+	.tick {
+		@apply relative mt-px size-5 shrink-0 rounded-full border-2 border-slate-300;
+	}
+
+	.tick::before {
+		content: "";
+		@apply absolute -inset-0.5 rounded-full bg-brand-amber;
+		transform: scale(0);
+		animation: tick-fill 350ms cubic-bezier(0.22, 1, 0.36, 1) var(--d, 1100ms) both;
+	}
+
+	.tick::after {
+		content: "";
+		position: absolute;
+		left: 50%;
+		top: 46%;
+		width: 5px;
+		height: 9px;
+		margin: -5px 0 0 -2.5px;
+		border: solid #fff;
+		border-width: 0 2px 2px 0;
+		transform: rotate(45deg) scale(0);
+		animation: tick-mark 250ms ease-out calc(var(--d, 1100ms) + 150ms) both;
+	}
+
+	.task {
+		background: linear-gradient(currentColor, currentColor) no-repeat 0 56% / 0% 2px;
+		animation: strike 450ms ease-out calc(var(--d, 1100ms) + 200ms) both;
+	}
+
+	.intro {
+		@apply grid grid-cols-[0.9fr_1.1fr] items-center gap-18;
+	}
+
+	.intro-image img { @apply h-[480px] w-full rounded object-cover; }
+
+	.intro p:not(.eyebrow) { @apply text-[1.06rem] leading-relaxed; }
+
+	.services,
+	.industries {
+		@apply w-full max-w-none bg-brand-offwhite;
+		padding-inline: max(1rem, calc((100% - 1120px) / 2));
+	}
+
+	.section-heading { @apply mb-9 max-w-[680px]; }
+
+	.section-heading h2 { @apply mb-3; }
+
+	.service-grid { @apply grid grid-cols-3 gap-5; }
+
+	.service-card { @apply overflow-hidden rounded border border-brand-line bg-white; }
+
+	.service-card img { @apply h-[210px] w-full object-cover; }
+
+	.card-body { @apply p-5; }
+
+	.card-body h3 { @apply min-h-12 text-xl; }
+
+	.card-body ul { @apply pl-5 leading-relaxed text-brand-muted; }
+
+	.text-link { @apply mt-8 inline-block font-extrabold text-brand-navy; }
+
+	.benefits {
+		@apply grid grid-cols-[1.15fr_0.85fr] items-center gap-16;
+	}
+
+	.benefits > img { @apply h-[520px] w-full rounded object-cover; }
+
+	.benefit-grid { @apply grid grid-cols-2 gap-5; }
+
+	.benefit-grid p { @apply m-0 border-t-2 border-slate-200 pt-3; }
+
+	.benefit-grid strong,
+	.benefit-grid span { @apply block; }
+
+	.benefit-grid strong { @apply mb-1 text-brand-navy; }
+
+	.benefit-grid span { @apply text-[0.95rem] leading-snug; }
+
+	.industry-grid { @apply grid grid-cols-3 gap-4; }
+
+	.industry-grid article { @apply relative min-h-[230px] overflow-hidden rounded bg-brand-navy text-white; }
+
+	.industry-grid img { @apply h-[230px] w-full object-cover opacity-75; }
+
+	.industry-grid h3 { @apply absolute bottom-4 left-5 right-5 text-white; }
+
+	.industry-number { @apply grid h-[230px] place-items-center text-7xl font-extrabold text-brand-amber; }
+
+	.process ol { @apply m-0 grid list-none grid-cols-4 border-t border-slate-200 p-0; }
+
+	.process li { @apply pr-5 pt-6; }
+
+	.process li span { @apply inline-block font-extrabold text-[#c77a1c]; }
+
+	.process li h3 { @apply mb-2 mt-3 text-2xl; }
+
+	.process li p { @apply leading-relaxed; }
+
+	.offer {
+		@apply w-full max-w-none bg-brand-navy text-white;
+		padding-inline: max(1rem, calc((100% - 1120px) / 2));
+	}
+
+	.offer > div { @apply max-w-3xl; }
+
+	.offer h2 { @apply text-white; }
+
+	.offer p { @apply leading-relaxed; }
+
+	.offer ul { @apply my-6 leading-relaxed; }
+
+	.faq-grid { @apply grid grid-cols-2 gap-3; }
+
+	.faq details { @apply rounded border border-slate-200 bg-white p-4; }
+
+	.faq summary { @apply cursor-pointer font-extrabold text-brand-navy; }
+
+	.faq details p { @apply mb-0 leading-relaxed; }
+
+	.contact {
+		@apply grid grid-cols-2 gap-20 bg-brand-ink px-4 py-22 text-slate-100;
+		padding-inline: max(1rem, calc((100% - 1120px) / 2));
+	}
+
+	.contact h2 { @apply text-white; }
+
+	.contact-copy > p { @apply max-w-xl leading-relaxed; }
+
+	.contact-details,
+	.hours { @apply mt-6 flex flex-col gap-2; }
+
+	.contact-details a { @apply font-extrabold text-orange-200 no-underline; }
+
+	.hours span { @apply text-slate-300; }
+
+	.contact form { @apply grid gap-3 rounded bg-white p-8 text-brand-ink; }
+
+	.contact label { @apply grid gap-1 font-bold; }
+
+	.contact input,
+	.contact select,
+	.contact textarea { @apply w-full rounded-sm border border-slate-300 bg-white p-3 text-brand-ink; }
+}
+
+@keyframes hero-text-in {
+	from { opacity: 0; transform: translateY(14px); }
+	to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes card-in {
+	from { opacity: 0; transform: translateY(24px); }
+	to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes underline-sweep {
+	from { transform: scaleX(0); }
+	to { transform: scaleX(1); }
+}
+
+@keyframes tick-fill {
+	from { transform: scale(0); }
+	to { transform: scale(1); }
+}
+
+@keyframes tick-mark {
+	from { transform: rotate(45deg) scale(0); }
+	to { transform: rotate(45deg) scale(1); }
+}
+
+@keyframes strike {
+	to { background-size: 100% 2px; color: #94a3b8; }
+}
+
+@keyframes pulse-dot {
+	0% { box-shadow: 0 0 0 0 rgb(249 115 22 / 0.55); }
+	100% { box-shadow: 0 0 0 9px rgb(249 115 22 / 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.hero-copy > *,
+	.hero-copy h1 em::after,
+	.handoff,
+	.handoff-title::before { animation: none; }
+
+	/* Show the finished state when motion is off */
+	.tick::before,
+	.tick::after,
+	.task { animation: none; }
+	.tick::before { transform: scale(1); }
+	.tick::after { transform: rotate(45deg) scale(1); }
+	.task { background-size: 100% 2px; color: #94a3b8; }
+}
+
+/* ---------- Tablet + mobile hero: image full-bleed under the dock, diagonal cut, card straddling the cut ---------- */
+@media (max-width: 900px) {
+	.hero {
+		@apply grid-cols-1;
+		min-height: 0;
+		padding-top: 0;
+	}
+
+	.hero::before {
+		-webkit-mask-image: linear-gradient(to bottom, transparent 20%, #000);
+		mask-image: linear-gradient(to bottom, transparent 20%, #000);
+	}
+
+	.hero-stage {
+		--notch: polygon(0 0, 100% 0, 100% 84%, 0 100%);
+		@apply relative z-20 order-first h-[420px];
+	}
+
+	.hero-stage::before { transform: translateY(10px); }
+
+	.hero-image::after {
+		background:
+			linear-gradient(180deg, rgb(20 38 63 / 0.5), transparent 35%),
+			linear-gradient(0deg, rgb(20 38 63 / 0.5), transparent 40%);
+	}
+
+	.handoff {
+		@apply w-auto;
+		left: 1rem;
+		right: 1rem;
+		bottom: -4.5rem;
+	}
+
+	.handoff ul { @apply grid-cols-2 gap-x-3 gap-y-3; }
+
+	.handoff li { @apply text-[0.85rem]; }
+
+	.hero-copy {
+		@apply mx-auto w-[calc(100%_-_2rem)] justify-self-center pb-16 pr-0 pt-24;
+	}
+
+	.intro,
+	.benefits { @apply grid-cols-1 gap-8; }
+	.service-grid,
+	.industry-grid { @apply grid-cols-2; }
+	.contact { @apply grid-cols-1 gap-10; }
+}
+
+@media (max-width: 620px) {
+	.section { @apply py-15; }
+	.hero-stage { @apply h-[360px]; }
+	.hero-copy h1 { @apply text-[2.85rem]; }
+	.hero-actions { @apply flex-col items-stretch; }
+	.handoff ul { @apply grid-cols-1; }
+	.handoff { bottom: -6.5rem; }
+	.hero-copy { @apply pt-36; } /* clears the taller card on phones */
+	.intro-image img,
+	.benefits > img { @apply h-[360px]; }
+	.service-grid,
+	.benefit-grid,
+	.industry-grid,
+	.faq-grid,
+	.process ol { @apply grid-cols-1; }
+	.process li { @apply border-b border-slate-200 pb-4; }
+	.contact { @apply px-4 py-15; }
+	.contact form { @apply p-5; }
+}

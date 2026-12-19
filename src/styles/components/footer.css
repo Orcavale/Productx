@@ -1,0 +1,44 @@
+@layer components {
+	.site-footer {
+		@apply bg-brand-navy px-4 pb-5 pt-14 text-slate-200;
+	}
+
+	.footer-grid {
+		@apply mx-auto grid max-w-7xl grid-cols-[2fr_1fr_1.25fr] gap-12;
+	}
+
+	.site-footer .brand {
+		@apply inline-flex items-center gap-2 text-lg text-white no-underline;
+	}
+
+	.site-footer .brand img {
+		@apply size-[34px] rounded-full bg-white p-1 object-contain;
+	}
+
+	.site-footer p {
+		@apply max-w-[340px] leading-relaxed text-slate-300;
+	}
+
+	.site-footer nav,
+	.footer-contact {
+		@apply flex flex-col gap-2.5;
+	}
+
+	.site-footer strong {
+		@apply mb-1 text-white;
+	}
+
+	.site-footer a {
+		@apply text-slate-200 no-underline transition-colors hover:text-brand-amber;
+	}
+
+	.copyright {
+		@apply mx-auto mt-10 max-w-7xl border-t border-white/10 pt-5 text-sm text-slate-400;
+	}
+}
+
+@media (max-width: 720px) {
+	.footer-grid {
+		@apply grid-cols-1 gap-7;
+	}
+}

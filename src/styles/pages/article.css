@@ -1,0 +1,28 @@
+@layer components {
+	article .hero-image { @apply w-full; }
+
+	article .hero-image img { @apply mx-auto rounded-xl shadow-xl; }
+
+	article .prose {
+		@apply mx-auto w-[720px] max-w-[calc(100%_-_2rem)] p-4 text-brand-ink;
+	}
+
+	article .prose p { @apply mb-8 leading-relaxed; }
+
+	article .prose h2 { @apply mb-4 mt-10 text-3xl; }
+
+	article .prose h3 { @apply mb-3 mt-8 text-2xl; }
+
+	article .title { @apply mb-4 py-4 text-center leading-none; }
+
+	article .title h1 { @apply mb-2; }
+
+	article .date { @apply mb-2 text-slate-500; }
+
+	article .last-updated-on { @apply italic; }
+
+	article .prose ul,
+	article .prose ol { @apply mb-8 pl-6 leading-relaxed; }
+
+	article .prose a { @apply font-semibold text-brand-navy underline decoration-brand-amber underline-offset-4; }
+}

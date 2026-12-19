@@ -1,0 +1,83 @@
+@media (max-width: 720px) {
+	.site-header { @apply px-3 pt-2.5; }
+
+	.dock { @apply grid-cols-[1fr_auto] rounded-[26px] p-2 pl-4; }
+
+	.dock.open { @apply rounded-3xl; }
+
+	.progress { @apply left-5 right-5; }
+
+	.menu-button {
+		@apply grid size-11 place-content-center gap-1.5 rounded-full border-0 bg-brand-tint p-0;
+		cursor: pointer;
+	}
+
+	.menu-button span {
+		@apply block h-0.5 w-[18px] rounded-sm bg-brand-navy transition-transform duration-300;
+	}
+
+	.dock.open .menu-button span:first-child { transform: translateY(4px) rotate(45deg); }
+	.dock.open .menu-button span:last-child { transform: translateY(-4px) rotate(-45deg); }
+
+	.panel {
+		@apply col-span-full grid;
+		grid-template-rows: 0fr;
+		transition: grid-template-rows 500ms var(--ease-brand);
+	}
+
+	.dock.open .panel { grid-template-rows: 1fr; }
+
+	.panel-inner {
+		@apply min-h-0 flex-col items-stretch gap-0 overflow-hidden;
+		visibility: hidden;
+		transition: visibility 0s linear 500ms;
+	}
+
+	.dock.open .panel-inner {
+		visibility: visible;
+		transition-delay: 0s;
+	}
+
+	.indicator { @apply hidden; }
+
+	.links {
+		@apply flex-col items-stretch pt-2;
+		counter-reset: nav;
+	}
+
+	.links li:not(.indicator) {
+		@apply flex items-baseline gap-4 border-t border-slate-100 px-2 opacity-0;
+		counter-increment: nav;
+		transform: translateY(10px);
+		transition: opacity 350ms ease, transform 500ms var(--ease-brand);
+	}
+
+	.links li:not(.indicator)::before {
+		@apply text-xs font-extrabold tracking-widest text-brand-orange;
+		content: '0' counter(nav);
+	}
+
+	.links a { @apply flex-1 rounded-none py-4 text-[1.4rem] font-bold; }
+	.links a[aria-current='page'] { @apply text-brand-orange; }
+
+	.actions {
+		@apply mt-2 flex-col items-stretch gap-2 border-t border-slate-100 px-2 pt-4 opacity-0;
+		transform: translateY(10px);
+		transition: opacity 350ms ease, transform 500ms var(--ease-brand);
+	}
+
+	.cta { @apply justify-between py-2 pl-5 pr-2 text-base; }
+	.whatsapp { @apply h-12 w-full gap-2 rounded-full text-[0.95rem] font-semibold; }
+	.wa-label { @apply inline; }
+
+	.dock.open .links li,
+	.dock.open .actions {
+		@apply opacity-100;
+		transform: none;
+	}
+
+	.dock.open .links li:nth-of-type(2) { transition-delay: 80ms; }
+	.dock.open .links li:nth-of-type(3) { transition-delay: 140ms; }
+	.dock.open .links li:nth-of-type(4) { transition-delay: 200ms; }
+	.dock.open .actions { transition-delay: 260ms; }
+}

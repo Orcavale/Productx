@@ -1,63 +1,31 @@
-# Astro Starter Kit: Blog
+# ProductX website
+
+ProductX's static marketing site is built with Astro and Tailwind CSS v4.
+
+## Development
 
 ```sh
-pnpm create astro@latest -- --template blog
+pnpm install
+pnpm dev
+pnpm build
+pnpm preview
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Tailwind is integrated through `@tailwindcss/vite` in `astro.config.mjs`. The project intentionally has no Tailwind configuration file.
 
-Features:
+## Project layout
 
-- ✅ Minimal styling (make it your own!)
-- ✅ 100/100 Lighthouse performance
-- ✅ SEO-friendly with canonical URLs and Open Graph data
-- ✅ Sitemap support
-- ✅ RSS Feed support
-- ✅ Markdown & MDX support
+- `src/pages/` contains the home, About, Blog index and dynamic article routes.
+- `src/components/` contains shared page components.
+- `src/content/blog/` contains article content and metadata.
+- `src/data/` contains structured page data, including service cards.
+- `src/scripts/` contains browser-only behavior such as the mobile header.
+- `src/styles/global.css` imports Tailwind, defines the design tokens and loads component/page stylesheets.
+- `src/styles/components/` and `src/styles/pages/` keep styles separated by responsibility.
 
-## 🚀 Project Structure
+Add or update design tokens in the global CSS `@theme` block. Use Tailwind utilities in markup or `@apply` in the focused component and page stylesheets for repeated patterns.
 
-Inside of your Astro project, you'll see the following folders and files:
+## Framework documentation
 
-```text
-├── public/
-├── src/
-│   ├── assets/
-│   ├── components/
-│   ├── content/
-│   ├── layouts/
-│   └── pages/
-├── astro.config.mjs
-├── README.md
-├── package.json
-└── tsconfig.json
-```
-
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-The `src/content/` directory contains "collections" of related Markdown and MDX documents. Use `getCollection()` to retrieve posts from `src/content/blog/`, and type-check your frontmatter using an optional schema. See [Astro's Content Collections docs](https://docs.astro.build/en/guides/content-collections/) to learn more.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `pnpm install`             | Installs dependencies                            |
-| `pnpm dev`             | Starts local dev server at `localhost:4321`      |
-| `pnpm build`           | Build your production site to `./dist/`          |
-| `pnpm preview`         | Preview your build locally, before deploying     |
-| `pnpm astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `pnpm astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Check out [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
-
-## Credit
-
-This theme is based off of the lovely [Bear Blog](https://github.com/HermanMartinus/bearblog/).
+- [Astro styling](https://docs.astro.build/en/guides/styling/)
+- [Tailwind CSS v4](https://tailwindcss.com/docs)
