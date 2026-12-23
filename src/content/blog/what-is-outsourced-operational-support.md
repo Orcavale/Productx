@@ -56,7 +56,7 @@ ProductX takes responsibility for agreed assignments and does not claim to repla
 
 ## Starting with a defined assignment
 
-A defined trial or demonstration task can help both sides understand the required process. The task should have a specific objective, a time limit and clear boundaries. ProductX may discuss an eligible introductory task before a larger assignment is considered.
+ProductX's free 48-hour Sales & Ops Trial lets businesses test call and direct-message handling and unpaid-cart recovery before considering a monthly plan.
 
 The assignment also should not be treated as a promise that all future work will be free. A first paid engagement is separate and should be quoted according to scope, workload, duration, resources and expected deliverables.
 

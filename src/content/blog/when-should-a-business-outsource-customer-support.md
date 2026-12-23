@@ -66,7 +66,7 @@ A useful starting assignment might be to manage a specific email inbox, update a
 
 Set a review period and agree on a reporting method. A simple report may show unresolved enquiries, completed follow-ups, repeated questions and issues that need escalation. It will also reveal where the process can be improved.
 
-ProductX may discuss an eligible [introductory demonstration task](/#contact) before the first paid assignment. The scope and time limit should always be agreed in advance.
+ProductX offers a [free 48-hour Sales & Ops Trial](/#contact) so businesses can test call and direct-message handling and unpaid-cart recovery before choosing a paid plan.
 
 ## Conclusion
 

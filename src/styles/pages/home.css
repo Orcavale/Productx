@@ -219,7 +219,8 @@ html { scroll-padding-top: calc(var(--header-h) + 1rem); }
 	.intro p:not(.eyebrow) { @apply text-[1.06rem] leading-relaxed; }
 
 	.services,
-	.industries {
+	.industries,
+	.pricing {
 		@apply w-full max-w-none bg-brand-offwhite;
 		padding-inline: max(1rem, calc((100% - 1120px) / 2));
 	}
@@ -241,6 +242,42 @@ html { scroll-padding-top: calc(var(--header-h) + 1rem); }
 	.card-body ul { @apply pl-5 leading-relaxed text-brand-muted; }
 
 	.text-link { @apply mt-8 inline-block font-extrabold text-brand-navy; }
+
+	.pricing-grid { @apply grid grid-cols-3 items-stretch gap-5; }
+
+	.pricing-card { @apply relative flex flex-col gap-3 rounded border border-brand-line bg-white p-6; }
+
+	.pricing-card.featured { @apply border-2 border-brand-navy shadow-xl; }
+
+	.popular-label { @apply mb-0 self-start rounded-full bg-brand-navy px-3 py-1 text-xs font-extrabold uppercase tracking-widest text-white; }
+
+	.pricing-card h3 { @apply mb-0 text-2xl; }
+
+	.plan-price { @apply mb-0 flex items-baseline gap-2 text-brand-muted; }
+
+	.plan-price strong { @apply text-3xl font-extrabold text-brand-navy; }
+
+	.promo-price { @apply mb-0 flex flex-col rounded bg-brand-tint p-3 text-brand-navy; }
+
+	.promo-price strong { @apply text-lg; }
+
+	.promo-price span { @apply text-sm font-semibold; }
+
+	.pricing-card ul { @apply mb-3 mt-1 grid flex-1 content-start gap-2 pl-5 leading-relaxed text-brand-muted; }
+
+	.pricing-card .button { @apply w-full text-center; }
+
+	.custom-quote { @apply mx-auto mt-8 max-w-3xl text-center text-lg leading-relaxed; }
+
+	.custom-quote a { @apply text-brand-navy underline decoration-brand-amber decoration-2 underline-offset-4; }
+
+	.trust-grid { @apply grid grid-cols-3 gap-5; }
+
+	.trust-grid article { @apply border-t-[3px] border-brand-amber bg-brand-offwhite p-6; }
+
+	.trust-grid h3 { @apply mb-3 text-xl; }
+
+	.trust-grid p { @apply mb-0 leading-relaxed; }
 
 	.benefits {
 		@apply grid grid-cols-[1.15fr_0.85fr] items-center gap-16;
@@ -419,6 +456,8 @@ html { scroll-padding-top: calc(var(--header-h) + 1rem); }
 	.benefits { @apply grid-cols-1 gap-8; }
 	.service-grid,
 	.industry-grid { @apply grid-cols-2; }
+	.pricing-grid { @apply grid-cols-2; }
+	.trust-grid { @apply grid-cols-1; }
 	.contact { @apply grid-cols-1 gap-10; }
 }
 
@@ -428,13 +467,14 @@ html { scroll-padding-top: calc(var(--header-h) + 1rem); }
 	.hero-copy h1 { @apply text-[2.85rem]; }
 	.hero-actions { @apply flex-col items-stretch; }
 	.handoff ul { @apply grid-cols-1; }
-	.handoff { bottom: -6.5rem; }
-	.hero-copy { @apply pt-36; } /* clears the taller card on phones */
+	.handoff { bottom: -4.5rem; }
+	.hero-copy { @apply pt-24; }
 	.intro-image img,
 	.benefits > img { @apply h-[360px]; }
 	.service-grid,
 	.benefit-grid,
 	.industry-grid,
+	.pricing-grid,
 	.faq-grid,
 	.process ol { @apply grid-cols-1; }
 	.process li { @apply border-b border-slate-200 pb-4; }

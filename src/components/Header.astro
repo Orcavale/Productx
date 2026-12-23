@@ -1,5 +1,5 @@
 ---
-import { SITE_TITLE } from '../consts';
+import { CONTACT, SITE_TITLE } from '../consts';
 import HeaderLink from './HeaderLink.astro';
 ---
 
@@ -30,14 +30,14 @@ import HeaderLink from './HeaderLink.astro';
 
 				<div class="actions">
 					<a class="cta" href="/#contact">
-						<span>Discuss Your Needs</span>
+						<span>Claim Your Free 48-Hour Sales &amp; Ops Trial</span>
 						<i aria-hidden="true">
 							<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
 						</i>
 					</a>
 					<a
 						class="whatsapp"
-						href="https://wa.me/2348135854390"
+						href={CONTACT.whatsapp}
 						target="_blank"
 						rel="noopener noreferrer"
 						aria-label="Contact ProductX on WhatsApp"

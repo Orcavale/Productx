@@ -1,4 +1,6 @@
 ---
+import { CONTACT } from '../consts';
+
 const today = new Date();
 ---
 
@@ -9,7 +11,7 @@ const today = new Date();
 				<img src="/logo/logo_nobg.png" alt="" width="34" height="34" decoding="async" />
 				<strong>ProductX</strong>
 			</a>
-			<p>Outsourced operational support for businesses that need additional capacity.</p>
+			<p>Nationwide remote operations and on-ground field support to help Nigerian businesses win and keep more customers.</p>
 		</div>
 		<nav aria-label="Footer navigation">
 			<strong>Explore</strong>
@@ -19,9 +21,10 @@ const today = new Date();
 		</nav>
 		<div class="footer-contact">
 			<strong>Contact</strong>
-			<a href="tel:+2348135854390">+234 813 585 4390</a>
-			<a href="mailto:productxHQ@proton.me">productxHQ@proton.me</a>
-			<span>Enugu, Nigeria</span>
+			<a href={`tel:${CONTACT.phone}`}>{CONTACT.phoneDisplay}</a>
+			<a href={`mailto:${CONTACT.operationsEmail}`}>{CONTACT.operationsEmail}</a>
+			<a href={`mailto:${CONTACT.infoEmail}`}>{CONTACT.infoEmail}</a>
+			<span>Serving businesses across Nigeria</span>
 		</div>
 	</div>
 	<div class="copyright">&copy; {today.getFullYear()} ProductX. All rights reserved.</div>
